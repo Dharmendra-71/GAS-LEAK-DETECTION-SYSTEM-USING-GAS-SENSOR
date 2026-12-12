@@ -81,6 +81,58 @@ Step 7: Save Your Work
 •	Save the Circuit: Click "Save" to keep your circuit design and code for future use.
 
 ## PROGRAM
+
+const int gasSensor = A0;
+const int buzzer = 8;
+const int led = 13;
+
+int gasValue;
+int threshold = 400;
+
+void setup() {
+  Serial.begin(9600);
+
+  pinMode(buzzer, OUTPUT);
+  pinMode(led, OUTPUT);
+
+  Serial.println("GAS LEAK DETECTION SYSTEM");
+}
+
+void loop() {
+  gasValue = analogRead(gasSensor);
+
+  Serial.print("Gas Sensor Value: ");
+  Serial.println(gasValue);
+
+  if (gasValue > threshold) {
+    digitalWrite(led, HIGH);
+    digitalWrite(buzzer, HIGH);
+
+    Serial.println("WARNING! GAS LEAKAGE DETECTED");
+  }
+  else {
+    digitalWrite(led, LOW);
+    digitalWrite(buzzer, LOW);
+
+    Serial.println("AIR QUALITY NORMAL");
+  }
+
+  delay(1000);
+}
+
 ## OUPUT
+GAS LEAK DETECTION SYSTEM
+
+Gas Sensor Value: 215
+AIR QUALITY NORMAL
+
+Gas Sensor Value: 320
+AIR QUALITY NORMAL
+
+Gas Sensor Value: 650
+WARNING! GAS LEAKAGE DETECTED
+
+Gas Sensor Value: 720
+WARNING! GAS LEAKAGE DETECTED
 ## Result:
 The quality of air is measured using Gas Sensor MQ-2 with Arduino UNO Board/ESP-32 using Tinker CAD Verified Successfully.
